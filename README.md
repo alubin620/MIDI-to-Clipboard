@@ -20,7 +20,7 @@ macOS command-line tool by **Alec Lubin**. Reads a Standard MIDI file (`.mid`), 
 
 ## Usage
 
-Run from Terminal, Keyboard Maestro, or any shell script. Then switch to your DAW (or other MIDI-capable app) and press **⌘V**.
+Run from Terminal, Keyboard Maestro, or any shell script. Then switch to your DAW (or other MIDI-capable app) and paste.
 
 ```bash
 "/Applications/al-midi2clipboard-cli" --strip-cc "$HOME/Desktop/export.mid"
@@ -31,7 +31,7 @@ Run from Terminal, Keyboard Maestro, or any shell script. Then switch to your DA
 1. Export or save a `.mid` file.
 2. Run the command above.
 3. Click in your DAW (or other app) where you want the MIDI.
-4. **⌘V** to paste.
+4. Paste.
 
 ## Options
 

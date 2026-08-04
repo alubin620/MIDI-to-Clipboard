@@ -23,7 +23,7 @@ Small macOS command-line tool: reads a **Standard MIDI file** (`.mid`), puts it 
 
 ## How to use it
 
-Run it from **Terminal**, **Keyboard Maestro**, or any shell script. **Last step:** switch to your DAW (or other MIDI-capable app) and press **⌘V** (Paste).
+Run it from **Terminal**, **Keyboard Maestro**, or any shell script. **Last step:** switch to your DAW (or other MIDI-capable app) and paste.
 
 ### Example
 
@@ -40,7 +40,7 @@ Use any path to your `.mid` file; quotes are important if the path has spaces.
 1. Export or save a `.mid` file.  
 2. Run the command above (or a variant below).  
 3. Click in your DAW (or other app) where you want the MIDI.  
-4. **⌘V** to paste.
+4. Paste.
 
 ---
 
