@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>midi2clipboard-cli — how to use</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --muted: #555;
+      --border: #ddd;
+      --code-bg: #f0f0f0;
+      --accent: #0b5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --fg: #eee;
+        --muted: #aaa;
+        --border: #333;
+        --code-bg: #1e1e1e;
+        --accent: #3d9;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin-top: 2rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    p, li { color: var(--fg); }
+    .lead { color: var(--muted); font-size: 1.05rem; }
+    code, pre {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--code-bg); font-weight: 600; }
+    ol.steps { padding-left: 1.25rem; }
+    ol.steps li { margin: 0.4rem 0; }
+    .note {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>midi2clipboard-cli</h1>
+  <p class="lead">
+    A small <strong>macOS</strong> command-line tool: it reads a <strong>Standard MIDI file</strong> (<code>.mid</code>),
+    puts it on the <strong>clipboard</strong>, so you can <strong>paste into Sibelius</strong> (or another app that accepts MIDI from the pasteboard).
+  </p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><strong>macOS</strong></li>
+    <li>A <strong>built</strong> copy of <code>midi2clipboard-cli</code> (or build from the Xcode project)</li>
+  </ul>
+
+  <h2>Install (one-time)</h2>
+  <ol class="steps">
+    <li>Put the executable somewhere permanent, e.g. <code>/Applications/al-midi2clipboard-cli</code></li>
+    <li>If Terminal says “Permission denied”: <code>chmod +x "/Applications/al-midi2clipboard-cli"</code></li>
+    <li>The first run may trigger <strong>Gatekeeper</strong>. Allow it under <strong>System Settings → Privacy &amp; Security</strong>, or right-click the file in Finder → <strong>Open</strong> once.</li>
+  </ol>
+
+  <h2>How to use it</h2>
+  <p>
+    Run it from <strong>Terminal</strong>, <strong>Keyboard Maestro</strong>, or any shell script.
+    Then switch to Sibelius and press <strong>⌘V</strong> (Paste).
+  </p>
+
+  <h3>Example command</h3>
+  <p>
+    Strips MIDI <strong>control change</strong> data (pedal, mod wheel, etc.) so pasted notation is often cleaner—then you paste in Sibelius from the clipboard:
+  </p>
+  <pre><code>"/Applications/al-midi2clipboard-cli" --strip-cc "$HOME/Desktop/temp-midi-for-sib_willBeDeleted.mid"</code></pre>
+  <p>Use any path to your <code>.mid</code> file. Use <strong>quotes</strong> around paths that contain spaces.</p>
+
+  <h3>Typical workflow</h3>
+  <ol class="steps">
+    <li>Export MIDI from Logic (or another DAW) to a <code>.mid</code> file.</li>
+    <li>Run the command (or a variant from the table below).</li>
+    <li>Click in Sibelius where you want the music.</li>
+    <li><strong>⌘V</strong> to paste.</li>
+  </ol>
+
+  <h2>Options (flags)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Flag / default</th>
+        <th>Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><em>(default)</em></td>
+        <td>Trim <strong>leading</strong> silence so the score doesn’t start with a long empty bar.</td>
+      </tr>
+      <tr>
+        <td><code>--no-trim</code></td>
+        <td>Don’t trim the start.</td>
+      </tr>
+      <tr>
+        <td><em>(default)</em></td>
+        <td>Trim <strong>trailing</strong> silence after the last MIDI channel message.</td>
+      </tr>
+      <tr>
+        <td><code>--no-trim-end</code></td>
+        <td>Don’t trim the end.</td>
+      </tr>
+      <tr>
+        <td><code>--strip-cc</code></td>
+        <td>Remove all <strong>Control Change</strong> messages (MIDI CC)—e.g. sustain, expression.</td>
+      </tr>
+      <tr>
+        <td><code>--no-strip-cc</code></td>
+        <td>Keep CC messages <em>(default)</em>.</td>
+      </tr>
+      <tr>
+        <td><code>--help</code> / <code>-h</code></td>
+        <td>Show usage in Terminal.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Shorthand:</strong> <code>-t</code> = trim start, <code>-e</code> = trim end (same as <code>--trim-end</code>).</p>
+
+  <h3>More examples</h3>
+  <pre><code># Defaults: trim start + trim end, keep CC
+"/Applications/al-midi2clipboard-cli" "$HOME/Music/Export.mid"
+
+# Raw file timing: no start/end trim, keep CC
+"/Applications/al-midi2clipboard-cli" --no-trim --no-trim-end "$HOME/Music/Export.mid"</code></pre>
+
+  <h2>Build from source (Xcode)</h2>
+  <ol class="steps">
+    <li>Open <code>midi2clipboard-cli.xcodeproj</code> in Xcode.</li>
+    <li><strong>Product → Build</strong> (⌘B).</li>
+    <li>Find the built <code>midi2clipboard-cli</code> binary (<strong>Product → Show Build Folder in Finder</strong>, or in DerivedData), copy it where you like, then <code>chmod +x</code> if needed.</li>
+  </ol>
+
+  <h2>Sharing with friends</h2>
+  <p>Send them the <strong>executable</strong> (or this project folder) plus this page or the README. They need a Mac, a <code>.mid</code> file, and paste in Sibelius (or another app that reads MIDI from the clipboard). This tool does <strong>not</strong> replace Sibelius—it only fills the clipboard.</p>
+
+  <p class="note">Open this file in any web browser (double-click <code>usage.html</code> in Finder).</p>
+
+</body>
+</html>
