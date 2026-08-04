@@ -1,6 +1,6 @@
 # MIDI to Clipboard
 
-macOS command-line tool by **Alec Lubin**. Reads a Standard MIDI file (`.mid`), optionally cleans it up, and puts it on the pasteboard so you can paste into Sibelius (or another app that accepts MIDI from the clipboard).
+macOS command-line tool by **Alec Lubin**. Reads a Standard MIDI file (`.mid`), optionally cleans it up, and puts it on the pasteboard so you can paste into any app that accepts MIDI from the clipboard—a DAW, notation software, and so on.
 
 ## Requirements
 
@@ -20,7 +20,7 @@ macOS command-line tool by **Alec Lubin**. Reads a Standard MIDI file (`.mid`), 
 
 ## Usage
 
-Run from Terminal, Keyboard Maestro, or any shell script. Then switch to Sibelius and press **⌘V**.
+Run from Terminal, Keyboard Maestro, or any shell script. Then switch to your DAW (or other MIDI-capable app) and press **⌘V**.
 
 ```bash
 "/Applications/al-midi2clipboard-cli" --strip-cc "$HOME/Desktop/export.mid"
@@ -28,16 +28,16 @@ Run from Terminal, Keyboard Maestro, or any shell script. Then switch to Sibeliu
 
 ### Typical workflow
 
-1. Export MIDI from Logic (or another DAW) to a `.mid` file.
+1. Export or save a `.mid` file.
 2. Run the command above.
-3. Click in Sibelius where you want the music.
+3. Click in your DAW (or other app) where you want the MIDI.
 4. **⌘V** to paste.
 
 ## Options
 
 | Flag | Meaning |
 |------|---------|
-| *(default)* | Trim leading silence (so the score doesn’t start with empty bars). |
+| *(default)* | Trim leading silence (so the timeline doesn’t start with empty bars). |
 | `--no-trim` | Don’t trim the start. |
 | *(default)* | Trim trailing silence after the last MIDI channel message. |
 | `--no-trim-end` | Don’t trim the end. |
@@ -53,7 +53,7 @@ Shorthand: `-t` = trim start, `-e` = trim end.
 # Defaults: trim start + trim end, keep CC
 "/Applications/al-midi2clipboard-cli" "$HOME/Music/Export.mid"
 
-# Strip control changes for a cleaner Sibelius paste
+# Strip control changes for a cleaner paste
 "/Applications/al-midi2clipboard-cli" --strip-cc "$HOME/Music/Export.mid"
 
 # Raw file timing, no trimming

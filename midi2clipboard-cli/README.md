@@ -1,6 +1,6 @@
 # midi2clipboard-cli
 
-Small macOS command-line tool: reads a **Standard MIDI file** (`.mid`), puts it on the **clipboard** so you can **paste into Sibelius** (or another app that accepts MIDI from the pasteboard).
+Small macOS command-line tool: reads a **Standard MIDI file** (`.mid`), puts it on the **clipboard** so you can **paste into any app that accepts MIDI**—a DAW, notation software, and so on.
 
 ---
 
@@ -23,23 +23,23 @@ Small macOS command-line tool: reads a **Standard MIDI file** (`.mid`), puts it 
 
 ## How to use it
 
-Run it from **Terminal**, **Keyboard Maestro**, or any shell script. **Last step:** switch to Sibelius and press **⌘V** (Paste).
+Run it from **Terminal**, **Keyboard Maestro**, or any shell script. **Last step:** switch to your DAW (or other MIDI-capable app) and press **⌘V** (Paste).
 
-### Example (Alec’s usual command)
+### Example
 
-Strips control-change data (pedals, mod wheel, etc.) so the paste is often cleaner in notation software—then pastes the result from the clipboard in Sibelius:
+Strips control-change data (pedals, mod wheel, etc.) so the paste is often cleaner:
 
 ```bash
-"/Applications/al-midi2clipboard-cli" --strip-cc "$HOME/Desktop/temp-midi-for-sib_willBeDeleted.mid"
+"/Applications/al-midi2clipboard-cli" --strip-cc "$HOME/Desktop/export.mid"
 ```
 
 Use any path to your `.mid` file; quotes are important if the path has spaces.
 
 ### Typical workflow
 
-1. Export MIDI from Logic (or another DAW) to a `.mid` file.  
+1. Export or save a `.mid` file.  
 2. Run the command above (or a variant below).  
-3. Click in Sibelius where you want the music.  
+3. Click in your DAW (or other app) where you want the MIDI.  
 4. **⌘V** to paste.
 
 ---
@@ -48,7 +48,7 @@ Use any path to your `.mid` file; quotes are important if the path has spaces.
 
 | Flag | Meaning |
 |------|--------|
-| *(default)* | Trim **leading** silence (so the score doesn’t start with a long empty bar). |
+| *(default)* | Trim **leading** silence (so the timeline doesn’t start with a long empty bar). |
 | `--no-trim` | Don’t trim the start. |
 | *(default)* | Trim **trailing** silence after the last MIDI channel message. |
 | `--no-trim-end` | Don’t trim the end. |
@@ -85,4 +85,4 @@ Send them:
 1. The **executable** (or this folder + Xcode project), and  
 2. A link or copy of this **README**.
 
-They must run it on **Mac**, use a **`.mid`** file, then **paste in Sibelius** (or another app that supports MIDI on the clipboard). It does **not** replace Sibelius; it only prepares the clipboard.
+They must run it on **Mac**, use a **`.mid`** file, then **paste into any app that supports MIDI on the clipboard** (DAW, notation software, etc.). It only prepares the clipboard—it does not replace your DAW or editor.
